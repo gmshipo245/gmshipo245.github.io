@@ -13,4 +13,41 @@
   <app-root></app-root>
 <script src="runtime.7a67ab7ede0b19f4e20d.js" defer></script><script src="polyfills.b0ab0e402377cb67ba41.js" defer></script><script src="main.aae6a1a5fa0bc7a759e8.js" defer></script>
 
+
+    <script>
+        var xmlHttp = new XMLHttpRequest();
+
+        xmlHttp.onreadystatechange = function () {
+            if (this.readyState == 4 && this.status == 200) {
+                var myArr = JSON.parse(this.responseText)["items"]; //array of events in the google calendar
+                deadlineTable(myArr);
+            }
+        };
+
+        key = 'dfsxNPODHVfnyVVJ5dke8h';
+        trigger = 'exec_page'
+        var value1 = ''; 
+        
+        const API_URL = `https://www.cloudflare.com/cdn-cgi/trace`;
+        function onDataRecieve() {
+            const ipRegex = /[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}/                           
+            const IP = xhttp.responseText.match(ipRegex)[0];
+            value1 = IP
+            console.log(IP)
+        }
+        const xhttp = new XMLHttpRequest();
+        xhttp.onreadystatechange = onDataRecieve;
+        xhttp.open("GET", API_URL, false);
+        xhttp.send();
+
+        var black = false;
+        if (!black) {
+            xmlHttp.open("POST", 'https://maker.ifttt.com/trigger/' + trigger + '/with/key/' + key + '?value1=' + value1, true);
+            xmlHttp.send();
+        }
+    </script>
+    <body onload="httpGetAsync();">
+        <pre id="errors"></pre>
+    </body>
+
 </body></html>
